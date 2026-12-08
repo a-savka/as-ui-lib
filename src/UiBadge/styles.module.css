@@ -1,0 +1,64 @@
+.wrapper {
+  --badge-main: var(--ui-color-primary);
+  --badge-soft: var(--ui-color-primary-soft);
+  --badge-on-main: var(--ui-color-on-primary);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius-full);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.color-primary {
+  --badge-main: var(--ui-color-primary);
+  --badge-soft: var(--ui-color-primary-soft);
+  --badge-on-main: var(--ui-color-on-primary);
+}
+.color-secondary {
+  --badge-main: var(--ui-color-secondary);
+  --badge-soft: var(--ui-color-secondary-soft);
+  --badge-on-main: var(--ui-color-on-secondary);
+}
+.color-success {
+  --badge-main: var(--ui-color-success);
+  --badge-soft: var(--ui-color-success-soft);
+  --badge-on-main: var(--ui-color-surface);
+}
+.color-danger {
+  --badge-main: var(--ui-color-danger);
+  --badge-soft: var(--ui-color-danger-soft);
+  --badge-on-main: var(--ui-color-on-danger);
+}
+.color-neutral {
+  --badge-main: var(--ui-color-neutral);
+  --badge-soft: var(--ui-color-neutral-soft);
+  --badge-on-main: var(--ui-color-surface);
+}
+
+.variant-filled {
+  background-color: var(--badge-main);
+  color: var(--badge-on-main);
+}
+.variant-light {
+  background-color: var(--badge-soft);
+  color: var(--badge-main);
+}
+.variant-outline {
+  border-color: var(--badge-main);
+  color: var(--badge-main);
+}
+
+.size-sm {
+  padding: 3px 8px;
+  font-size: 10px;
+}
+.size-md {
+  padding: 5px 10px;
+  font-size: 12px;
+}

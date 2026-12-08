@@ -1,0 +1,21 @@
+{
+  // Отдельный конфиг только для генерации .d.ts при публикации пакета (JS собирает Vite)
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023", "DOM"],
+    "module": "ESNext",
+    "types": ["vite/client"],
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "declarationMap": true,
+    "rootDir": "src",
+    "outDir": "dist",
+    "stripInternal": true
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.*", "src/**/*.stories.*", "src/docs"]
+}

@@ -1,0 +1,42 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+
+import * as ThemingStories from "./Theming.stories";
+
+<Meta of={ThemingStories} />
+
+# Темизация
+
+Цвета, радиусы и тени задаются CSS-переменными в `src/theme/tokens.css`.
+`ThemeProvider` ставит атрибут `data-ui-theme="light" | "dark"` на обёртку,
+и переменные получают значения нужной темы. Компоненты не содержат «жёстких» цветов,
+поэтому вся библиотека перекрашивается одновременно.
+
+<Canvas of={ThemingStories.SideBySide} />
+
+## Основные токены
+
+| Переменная               | Назначение                       |
+| ------------------------ | -------------------------------- |
+| `--ui-color-bg`          | фон страницы                     |
+| `--ui-color-surface`     | фон карточек, полей, модалки     |
+| `--ui-color-text`        | основной текст                   |
+| `--ui-color-primary`     | основной акцентный цвет          |
+| `--ui-color-secondary`   | дополнительный акцент            |
+| `--ui-color-danger`      | ошибки и опасные действия        |
+| `--ui-radius-*`          | скругления `sm / md / lg / full` |
+| `--ui-shadow-*`          | тени `sm / md / lg`              |
+
+## Своя тема
+
+Переопределите переменные в своём CSS — компоненты подхватят их автоматически:
+
+```css
+[data-ui-theme="light"] {
+  --ui-color-primary: #1f6feb;
+  --ui-color-primary-hover: #1858c4;
+  --ui-color-primary-soft: #dde9fd;
+}
+```
+
+Тему можно переключать из кода через хук `useTheme()`:
+`theme`, `setTheme("dark")`, `toggleTheme()`.

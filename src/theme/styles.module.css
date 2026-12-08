@@ -1,0 +1,16 @@
+.root {
+  min-height: 100%;
+  background-color: var(--ui-color-bg);
+  color: var(--ui-color-text);
+  font-family: var(--ui-font-family);
+  line-height: 1.5;
+  transition:
+    background-color var(--ui-transition),
+    color var(--ui-transition);
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}

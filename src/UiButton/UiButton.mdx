@@ -1,0 +1,37 @@
+import { Meta, Title, Subtitle, Primary, Controls, Stories } from "@storybook/addon-docs/blocks";
+
+import * as UiButtonStories from "./UiButton.stories";
+
+<Meta of={UiButtonStories} name="Описание" />
+
+<Title />
+
+<Subtitle>Кнопка — базовый интерактивный элемент интерфейса</Subtitle>
+
+<Primary />
+
+<Controls />
+
+## Свойства
+
+- `variant` — `contained` | `outlined` | `text`
+- `color` — `primary` | `secondary` | `danger`
+- `size` — `sm` | `md` | `lg`
+- `fullWidth`, `disabled`, `icon`, `type`
+
+Цвета берутся из CSS-переменных темы (`--ui-color-*`), поэтому кнопка автоматически
+перекрашивается при переключении светлой/тёмной темы.
+
+## Использование
+
+```tsx
+import { UiButton } from "as-ui-lib";
+
+const Example = () => (
+  <UiButton variant="outlined" color="secondary" onClick={() => alert("Клик")}>
+    Подробнее
+  </UiButton>
+);
+```
+
+<Stories />

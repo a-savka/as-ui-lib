@@ -1,0 +1,157 @@
+.wrapper {
+  width: 100%;
+  color: var(--ui-color-text);
+  z-index: 100;
+}
+.variant-solid {
+  background-color: var(--ui-color-surface);
+  border-bottom: 1px solid var(--ui-color-border);
+}
+.variant-transparent {
+  background-color: transparent;
+}
+.sticky {
+  position: sticky;
+  top: 0;
+}
+.sticky.variant-transparent {
+  background-color: color-mix(in srgb, var(--ui-color-bg) 80%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 24px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 20px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.menu {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.links {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.link {
+  display: block;
+  padding: 8px 12px;
+  border-radius: var(--ui-radius-sm);
+  font-weight: 500;
+  color: var(--ui-color-text-muted);
+  text-decoration: none;
+  transition:
+    color var(--ui-transition),
+    background-color var(--ui-transition);
+}
+.link:hover {
+  color: var(--ui-color-text);
+  background-color: var(--ui-color-surface-alt);
+}
+.link:focus-visible {
+  outline: none;
+  box-shadow: var(--ui-focus-ring);
+}
+.active {
+  color: var(--ui-color-primary);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.burger {
+  display: none;
+  margin-left: auto;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: var(--ui-radius-sm);
+  background: none;
+  cursor: pointer;
+}
+.burger:focus-visible {
+  outline: none;
+  box-shadow: var(--ui-focus-ring);
+}
+.burgerIcon,
+.burgerIcon::before,
+.burgerIcon::after {
+  display: block;
+  width: 22px;
+  height: 2px;
+  margin: 0 auto;
+  background-color: var(--ui-color-text);
+  transition: transform var(--ui-transition);
+}
+.burgerIcon {
+  position: relative;
+}
+.burgerIcon::before,
+.burgerIcon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+.burgerIcon::before {
+  top: -7px;
+}
+.burgerIcon::after {
+  top: 7px;
+}
+.cross {
+  background-color: transparent;
+}
+.cross::before {
+  transform: translateY(7px) rotate(45deg);
+}
+.cross::after {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Мобильная версия: меню прячется под бургер */
+@media (max-width: 768px) {
+  .burger {
+    display: block;
+  }
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px 24px 24px;
+    background-color: var(--ui-color-surface);
+    border-bottom: 1px solid var(--ui-color-border);
+    box-shadow: var(--ui-shadow-md);
+  }
+  .menuOpen {
+    display: flex;
+  }
+  .links {
+    flex-direction: column;
+  }
+}

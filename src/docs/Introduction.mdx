@@ -1,0 +1,55 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Введение" />
+
+# as-ui-lib
+
+Небольшая библиотека React-компонентов для лендингов. Все компоненты используют
+общие дизайн-токены (CSS-переменные) и поддерживают **светлую и тёмную тему**.
+
+Переключить тему для любой истории можно кнопкой **«Тема»** в верхней панели Storybook.
+
+## Компоненты
+
+| Тип        | Компонент     | Что умеет                                                    |
+| ---------- | ------------- | ------------------------------------------------------------ |
+| Простой    | `UiButton`    | 3 варианта, 3 цвета, 3 размера, иконка, disabled, fullWidth  |
+| Простой    | `UiInput`     | подпись, подсказка, ошибка, 2 варианта, 3 размера            |
+| Простой    | `UiSwitch`    | 3 цвета, 2 размера, подпись слева/справа                     |
+| Простой    | `UiBadge`     | 5 цветов, 3 варианта, 2 размера                              |
+| Сложный    | `UiAccordion` | один/несколько открытых пунктов, 2 варианта оформления       |
+| Сложный    | `UiModal`     | 3 размера, закрытие по Esc и клику по фону, слоты Body/Footer |
+| Составной  | `UiCard`      | изображение, бейдж, цена со скидкой, кнопка, 2 ориентации    |
+| Составной  | `UiNavbar`    | ссылки, активный пункт, слот действий, бургер на мобильных   |
+
+## Установка
+
+```bash
+npm install as-ui-lib
+```
+
+```tsx
+// main.tsx
+import { ThemeProvider } from "as-ui-lib";
+import "as-ui-lib/styles.css";
+
+createRoot(document.getElementById("root")!).render(
+  <ThemeProvider defaultTheme="light">
+    <App />
+  </ThemeProvider>,
+);
+```
+
+```tsx
+import { UiButton, useTheme } from "as-ui-lib";
+
+const ThemeToggle = () => {
+  const { theme, toggleTheme } = useTheme();
+
+  return (
+    <UiButton variant="outlined" onClick={toggleTheme}>
+      Тема: {theme}
+    </UiButton>
+  );
+};
+```
