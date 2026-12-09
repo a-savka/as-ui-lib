@@ -3,9 +3,9 @@
 Библиотека React UI-компонентов с документацией в Storybook и поддержкой светлой/тёмной темы.
 Используется в лендинге [as-app](https://github.com/<github-user>/as-app).
 
-- **Storybook (деплой):** https://<storybook-project>.vercel.app
+- **Storybook (деплой):** [https://<storybook-project>.vercel.app](https://a-savka.github.io/as-ui-lib)
 - **NPM:** https://www.npmjs.com/package/as-ui-lib
-- **Лендинг на этой библиотеке:** https://<landing-project>.vercel.app
+- **Лендинг на этой библиотеке:** [https://<landing-project>.vercel.app](https://a-savka.github.io/as-app/)
 
 ## Компоненты
 
