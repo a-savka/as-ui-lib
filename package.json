@@ -5,7 +5,12 @@
   "description": "Небольшая библиотека React UI-компонентов с поддержкой светлой и тёмной темы",
   "type": "module",
   "license": "MIT",
-  "keywords": ["react", "ui-kit", "components", "storybook"],
+  "keywords": [
+    "react",
+    "ui-kit",
+    "components",
+    "storybook"
+  ],
   "scripts": {
     "build": "vite build && tsc -p tsconfig.build.json",
     "prepublishOnly": "npm run build",
@@ -62,6 +67,7 @@
     "playwright": "^1.50.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
+    "remark-gfm": "^4.0.1",
     "storybook": "^10.6.10",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.69.0",
